@@ -1,0 +1,1255 @@
+/* ===================================
+   CSS Variables & Design System
+   =================================== */
+:root {
+    /* Primary Colors */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --primary-color: #667eea;
+    --primary-dark: #5568d3;
+    --secondary-color: #764ba2;
+    
+    /* Neutral Colors */
+    --bg-primary: #0f0f1e;
+    --bg-secondary: #1a1a2e;
+    --bg-tertiary: #252541;
+    --text-primary: #ffffff;
+    --text-secondary: #b8b8d4;
+    --text-muted: #7a7a9d;
+    
+    /* Accent Colors */
+    --accent-success: #10b981;
+    --accent-warning: #f59e0b;
+    --accent-error: #ef4444;
+    --accent-info: #3b82f6;
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* Typography */
+    --font-primary: 'Inter', sans-serif;
+    --font-display: 'Playfair Display', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Border Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+}
+
+/* ===================================
+   Global Styles
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+    z-index: -1;
+    animation: backgroundShift 15s ease infinite;
+}
+
+@keyframes backgroundShift {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+/* ===================================
+   App Container & Header
+   =================================== */
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: var(--spacing-md) var(--spacing-lg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 1.5rem;
+}
+
+.logo i {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.gradient-text {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header-nav {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.nav-btn:hover {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    color: white;
+}
+
+/* ===================================
+   Main Content
+   =================================== */
+.main-content {
+    flex: 1;
+    padding: var(--spacing-lg);
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.view-container {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.view-container.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   Form Styles
+   =================================== */
+.form-wrapper {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--glass-shadow);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+}
+
+.form-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.form-section {
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+}
+
+.form-section:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--glass-border);
+}
+
+.section-header i {
+    font-size: 1.5rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-header h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    transition: all var(--transition-normal);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group small {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.dynamic-item {
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+}
+
+.add-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: transparent;
+    border: 2px dashed var(--glass-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    width: 100%;
+}
+
+.add-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: flex-end;
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--glass-border);
+}
+
+/* ===================================
+   Buttons
+   =================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-secondary {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* ===================================
+   Preview View
+   =================================== */
+.preview-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.template-selector {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+}
+
+.template-selector h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+}
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.template-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.template-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--primary-color);
+    transform: translateY(-4px);
+}
+
+.template-card.active {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    color: white;
+}
+
+.template-preview {
+    width: 60px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    font-size: 2rem;
+}
+
+.template-card.active .template-preview {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.resume-preview-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+}
+
+.preview-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: flex-end;
+    margin-bottom: var(--spacing-lg);
+}
+
+.resume-preview {
+    background: white;
+    min-height: 600px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 600px;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.3;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+/* ===================================
+   Resume Templates - Common Styles
+   =================================== */
+.resume {
+    padding: 2.5rem;
+    color: #333;
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    background: white;
+}
+
+.resume h1, .resume h2, .resume h3 {
+    margin: 0;
+}
+
+.resume-header {
+    margin-bottom: 2rem;
+}
+
+.resume-section {
+    margin-bottom: 1.5rem;
+}
+
+.resume-section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+/* ===================================
+   Template 1: Modern Professional
+   =================================== */
+.resume.modern {
+    font-family: var(--font-primary);
+}
+
+.resume.modern .resume-header {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid #667eea;
+}
+
+.resume.modern .resume-name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 0.5rem;
+}
+
+.resume.modern .resume-contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.resume.modern .resume-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.resume.modern .resume-summary {
+    margin: 1.5rem 0;
+    color: #555;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.resume.modern .resume-section-title {
+    color: #667eea;
+    border-bottom: 2px solid #667eea;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+}
+
+.resume.modern .resume-item {
+    margin-bottom: 1.2rem;
+}
+
+.resume.modern .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.3rem;
+}
+
+.resume.modern .item-title {
+    font-weight: 700;
+    color: #1a1a2e;
+    font-size: 1.1rem;
+}
+
+.resume.modern .item-subtitle {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.resume.modern .item-meta {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.resume.modern .item-description {
+    color: #555;
+    margin-top: 0.5rem;
+    white-space: pre-line;
+}
+
+.resume.modern .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+.resume.modern .skill-item {
+    background: #f0f0f0;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+    color: #333;
+    text-align: center;
+}
+
+/* ===================================
+   Template 2: Creative Designer
+   =================================== */
+.resume.creative {
+    background: linear-gradient(to bottom right, #fff 0%, #f8f9ff 100%);
+}
+
+.resume.creative .resume-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    margin: -2.5rem -2.5rem 2rem -2.5rem;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+
+.resume.creative .resume-name {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.resume.creative .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.resume.creative .resume-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.resume.creative .resume-summary {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    border-left: 4px solid #764ba2;
+}
+
+.resume.creative .resume-section-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: #764ba2;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.resume.creative .resume-section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.5rem;
+    height: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 0.25rem;
+}
+
+.resume.creative .resume-item {
+    background: white;
+    padding: 1.2rem;
+    border-radius: 0.8rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-left: 3px solid #667eea;
+}
+
+.resume.creative .item-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.resume.creative .item-subtitle {
+    color: #667eea;
+    font-weight: 600;
+    margin-top: 0.2rem;
+}
+
+.resume.creative .item-meta {
+    color: #888;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
+
+.resume.creative .item-description {
+    margin-top: 0.8rem;
+    color: #555;
+    white-space: pre-line;
+}
+
+.resume.creative .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.resume.creative .skill-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ===================================
+   Template 3: Tech/Developer
+   =================================== */
+.resume.tech {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    font-family: var(--font-primary);
+}
+
+.resume.tech .resume-header {
+    border-left: 4px solid #00ff88;
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.resume.tech .resume-name {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #00ff88;
+    margin-bottom: 0.5rem;
+}
+
+.resume.tech .resume-name::before {
+    content: '> ';
+    color: #667eea;
+}
+
+.resume.tech .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: #b0b0b0;
+}
+
+.resume.tech .resume-summary {
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid #667eea;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.resume.tech .resume-section-title {
+    font-family: var(--font-mono);
+    color: #00ff88;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #667eea;
+}
+
+.resume.tech .resume-section-title::before {
+    content: '// ';
+    color: #667eea;
+}
+
+.resume.tech .resume-item {
+    margin-bottom: 1.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid #667eea;
+}
+
+.resume.tech .item-title {
+    font-weight: 700;
+    color: #00ff88;
+    font-size: 1.1rem;
+}
+
+.resume.tech .item-subtitle {
+    color: #667eea;
+    font-weight: 600;
+    margin-top: 0.2rem;
+}
+
+.resume.tech .item-meta {
+    color: #888;
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+}
+
+.resume.tech .item-description {
+    margin-top: 0.5rem;
+    color: #c0c0c0;
+    white-space: pre-line;
+}
+
+.resume.tech .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.5rem;
+}
+
+.resume.tech .skill-item {
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid #00ff88;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: #00ff88;
+    text-align: center;
+}
+
+/* ===================================
+   Template 4: Executive/Corporate
+   =================================== */
+.resume.executive {
+    font-family: var(--font-display);
+    color: #2c2c2c;
+}
+
+.resume.executive .resume-header {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #d0d0d0;
+    margin-bottom: 2rem;
+}
+
+.resume.executive .resume-name {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.resume.executive .resume-contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    color: #666;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+}
+
+.resume.executive .resume-summary {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #444;
+    text-align: justify;
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+}
+
+.resume.executive .resume-section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.resume.executive .resume-item {
+    margin-bottom: 1.5rem;
+}
+
+.resume.executive .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+}
+
+.resume.executive .item-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.resume.executive .item-subtitle {
+    color: #555;
+    font-weight: 600;
+    font-style: italic;
+}
+
+.resume.executive .item-meta {
+    color: #777;
+    font-size: 0.9rem;
+    font-family: var(--font-primary);
+}
+
+.resume.executive .item-description {
+    font-family: var(--font-primary);
+    color: #444;
+    margin-top: 0.5rem;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.resume.executive .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.8rem;
+}
+
+.resume.executive .skill-item {
+    padding: 0.6rem 1rem;
+    border: 1px solid #d0d0d0;
+    border-radius: 0.3rem;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    color: #333;
+    text-align: center;
+}
+
+/* ===================================
+   Template 5: Minimalist
+   =================================== */
+.resume.minimalist {
+    font-family: var(--font-primary);
+    color: #333;
+    padding: 3rem;
+}
+
+.resume.minimalist .resume-header {
+    margin-bottom: 3rem;
+}
+
+.resume.minimalist .resume-name {
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: #000;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.resume.minimalist .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    color: #666;
+    font-size: 0.85rem;
+    font-weight: 300;
+}
+
+.resume.minimalist .resume-summary {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 3rem;
+    font-weight: 300;
+}
+
+.resume.minimalist .resume-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.resume.minimalist .resume-item {
+    margin-bottom: 2rem;
+}
+
+.resume.minimalist .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.3rem;
+}
+
+.resume.minimalist .item-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000;
+}
+
+.resume.minimalist .item-subtitle {
+    color: #666;
+    font-weight: 400;
+}
+
+.resume.minimalist .item-meta {
+    color: #999;
+    font-size: 0.85rem;
+    font-weight: 300;
+}
+
+.resume.minimalist .item-description {
+    color: #555;
+    margin-top: 0.5rem;
+    line-height: 1.7;
+    font-weight: 300;
+    white-space: pre-line;
+}
+
+.resume.minimalist .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.resume.minimalist .skill-item {
+    color: #333;
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* ===================================
+   Template 6: Bold & Colorful
+   =================================== */
+.resume.bold {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 0;
+}
+
+.resume.bold .resume-header {
+    background: white;
+    padding: 2.5rem;
+    margin-bottom: 0;
+}
+
+.resume.bold .resume-name {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+}
+
+.resume.bold .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.resume.bold .resume-summary {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    margin: 1.5rem 2.5rem;
+    border-radius: 1rem;
+    color: #333;
+    line-height: 1.7;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.resume.bold .resume-section {
+    background: white;
+    padding: 2rem 2.5rem;
+    margin: 1.5rem 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.resume.bold .resume-section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+}
+
+.resume.bold .resume-item {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.resume.bold .resume-item:last-child {
+    border-bottom: none;
+}
+
+.resume.bold .item-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.resume.bold .item-subtitle {
+    color: #f5576c;
+    font-weight: 600;
+    margin-top: 0.2rem;
+}
+
+.resume.bold .item-meta {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.resume.bold .item-description {
+    margin-top: 0.8rem;
+    color: #555;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.resume.bold .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.resume.bold .skill-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+@media (max-width: 768px) {
+    .app-header {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+    
+    .main-content {
+        padding: var(--spacing-md);
+    }
+    
+    .form-wrapper {
+        padding: var(--spacing-md);
+    }
+    
+    .form-header h2 {
+        font-size: 2rem;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .template-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .resume {
+        padding: 1.5rem;
+    }
+    
+    .resume.creative .resume-name,
+    .resume.bold .resume-name {
+        font-size: 2rem;
+    }
+}
+
+/* ===================================
+   Print Styles
+   =================================== */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .app-header,
+    .template-selector,
+    .preview-actions {
+        display: none !important;
+    }
+    
+    .resume-preview {
+        box-shadow: none;
+    }
+}
