@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Generator - Create Your Perfect Resume</title>
+    <meta name="description" content="Generate professional, eye-catching resumes with multiple stunning templates. Transform your career story into an impressive resume.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-file-alt"></i>
+                    <h1>Resume<span class="gradient-text">Craft</span></h1>
+                </div>
+                <nav class="header-nav">
+                    <button class="nav-btn active" data-view="form">
+                        <i class="fas fa-edit"></i>
+                        <span>Edit Info</span>
+                    </button>
+                    <button class="nav-btn" data-view="preview">
+                        <i class="fas fa-eye"></i>
+                        <span>Preview</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Form View -->
+            <div class="view-container active" id="form-view">
+                <div class="form-wrapper">
+                    <div class="form-header">
+                        <h2>Build Your Professional Resume</h2>
+                        <p>Fill in your details and watch your resume come to life</p>
+                    </div>
+
+                    <form id="resume-form" class="resume-form">
+                        <!-- Personal Information Section -->
+                        <section class="form-section">
+                            <div class="section-header">
+                                <i class="fas fa-user"></i>
+                                <h3>Personal Information</h3>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                                </div>
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <input type="text" id="location" name="location" placeholder="New York, NY">
+                                </div>
+                                <div class="form-group">
+                                    <label for="linkedin">LinkedIn</label>
+                                    <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/johndoe">
+                                </div>
+                                <div class="form-group">
+                                    <label for="website">Website/Portfolio</label>
+                                    <input type="url" id="website" name="website" placeholder="johndoe.com">
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="summary">Professional Summary</label>
+                                <textarea id="summary" name="summary" rows="4" placeholder="Brief overview of your professional background and career objectives..."></textarea>
+                            </div>
+                        </section>
+
+                        <!-- Education Section -->
+                        <section class="form-section">
+                            <div class="section-header">
+                                <i class="fas fa-graduation-cap"></i>
+                                <h3>Education</h3>
+                            </div>
+                            <div id="education-container">
+                                <div class="dynamic-item" data-index="0">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Degree *</label>
+                                            <input type="text" name="education[0][degree]" required placeholder="Bachelor of Science">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Field of Study *</label>
+                                            <input type="text" name="education[0][field]" required placeholder="Computer Science">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Institution *</label>
+                                            <input type="text" name="education[0][institution]" required placeholder="University Name">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Year</label>
+                                            <input type="text" name="education[0][year]" placeholder="2018 - 2022">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>GPA/Grade</label>
+                                            <input type="text" name="education[0][gpa]" placeholder="3.8/4.0">
+                                        </div>
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label>Achievements/Honors</label>
+                                        <textarea name="education[0][achievements]" rows="2" placeholder="Dean's List, Honors, Awards..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="add-btn" data-section="education">
+                                <i class="fas fa-plus"></i> Add Education
+                            </button>
+                        </section>
+
+                        <!-- Experience Section -->
+                        <section class="form-section">
+                            <div class="section-header">
+                                <i class="fas fa-briefcase"></i>
+                                <h3>Work Experience</h3>
+                            </div>
+                            <div id="experience-container">
+                                <div class="dynamic-item" data-index="0">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Job Title *</label>
+                                            <input type="text" name="experience[0][title]" required placeholder="Software Engineer">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Company *</label>
+                                            <input type="text" name="experience[0][company]" required placeholder="Tech Corp">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Location</label>
+                                            <input type="text" name="experience[0][location]" placeholder="San Francisco, CA">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Duration</label>
+                                            <input type="text" name="experience[0][duration]" placeholder="Jan 2022 - Present">
+                                        </div>
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label>Responsibilities & Achievements</label>
+                                        <textarea name="experience[0][description]" rows="4" placeholder="• Led development of key features&#10;• Improved system performance&#10;• Collaborated with cross-functional teams"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="add-btn" data-section="experience">
+                                <i class="fas fa-plus"></i> Add Experience
+                            </button>
+                        </section>
+
+                        <!-- Projects Section -->
+                        <section class="form-section">
+                            <div class="section-header">
+                                <i class="fas fa-code"></i>
+                                <h3>Projects</h3>
+                            </div>
+                            <div id="projects-container">
+                                <div class="dynamic-item" data-index="0">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Project Name *</label>
+                                            <input type="text" name="projects[0][name]" placeholder="E-commerce Platform">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Technologies</label>
+                                            <input type="text" name="projects[0][technologies]" placeholder="React, Node.js, MongoDB">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Project Link</label>
+                                            <input type="url" name="projects[0][link]" placeholder="github.com/username/project">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Duration</label>
+                                            <input type="text" name="projects[0][duration]" placeholder="3 months">
+                                        </div>
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label>Description</label>
+                                        <textarea name="projects[0][description]" rows="3" placeholder="Describe your project, your role, and the impact..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="add-btn" data-section="projects">
+                                <i class="fas fa-plus"></i> Add Project
+                            </button>
+                        </section>
+
+                        <!-- Achievements Section -->
+                        <section class="form-section">
+                            <div class="section-header">
+                                <i class="fas fa-trophy"></i>
+                                <h3>Achievements & Awards</h3>
+                            </div>
+                            <div id="achievements-container">
+                                <div class="dynamic-item" data-index="0">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Achievement Title</label>
+                                            <input type="text" name="achievements[0][title]" placeholder="Employee of the Year">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Issuer/Organization</label>
+                                            <input type="text" name="achievements[0][issuer]" placeholder="Company Name">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Year</label>
+                                            <input type="text" name="achievements[0][year]" placeholder="2023">
+                                        </div>
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label>Description</label>
+                                        <textarea name="achievements[0][description]" rows="2" placeholder="Brief description of the achievement..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="add-btn" data-section="achievements">
+                                <i class="fas fa-plus"></i> Add Achievement
+                            </button>
+                        </section>
+
+                        <!-- Skills Section -->
+                        <section class="form-section">
+                            <div class="section-header">
+                                <i class="fas fa-tools"></i>
+                                <h3>Skills</h3>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Technical Skills</label>
+                                <textarea id="technicalSkills" name="technicalSkills" rows="3" placeholder="JavaScript, Python, React, Node.js, AWS, Docker..."></textarea>
+                                <small>Separate skills with commas</small>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Soft Skills</label>
+                                <textarea id="softSkills" name="softSkills" rows="2" placeholder="Leadership, Communication, Problem Solving, Team Collaboration..."></textarea>
+                                <small>Separate skills with commas</small>
+                            </div>
+                        </section>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="clearForm">
+                                <i class="fas fa-redo"></i> Clear Form
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-magic"></i> Generate Resume
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Preview View -->
+            <div class="view-container" id="preview-view">
+                <div class="preview-wrapper">
+                    <!-- Template Selector -->
+                    <div class="template-selector">
+                        <h3>Choose Your Template</h3>
+                        <div class="template-grid">
+                            <button class="template-card active" data-template="modern">
+                                <div class="template-preview">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <span>Modern Professional</span>
+                            </button>
+                            <button class="template-card" data-template="creative">
+                                <div class="template-preview">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <span>Creative Designer</span>
+                            </button>
+                            <button class="template-card" data-template="tech">
+                                <div class="template-preview">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <span>Tech/Developer</span>
+                            </button>
+                            <button class="template-card" data-template="executive">
+                                <div class="template-preview">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <span>Executive</span>
+                            </button>
+                            <button class="template-card" data-template="minimalist">
+                                <div class="template-preview">
+                                    <i class="fas fa-minus"></i>
+                                </div>
+                                <span>Minimalist</span>
+                            </button>
+                            <button class="template-card" data-template="bold">
+                                <div class="template-preview">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <span>Bold & Colorful</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resume Preview Area -->
+                    <div class="resume-preview-container">
+                        <div class="preview-actions">
+                            <button class="btn btn-secondary" id="enhanceContent">
+                                <i class="fas fa-wand-magic-sparkles"></i> Enhance Content
+                            </button>
+                            <button class="btn btn-primary" id="downloadPDF">
+                                <i class="fas fa-download"></i> Download PDF
+                            </button>
+                        </div>
+                        
+                        <div id="resume-preview" class="resume-preview">
+                            <!-- Resume will be rendered here -->
+                            <div class="empty-state">
+                                <i class="fas fa-file-alt"></i>
+                                <h3>No Resume Yet</h3>
+                                <p>Fill out the form to generate your resume</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
